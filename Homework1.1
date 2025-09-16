@@ -1,0 +1,104 @@
+// User Class
+class User {
+    private String userId;
+    private String password;
+    private String loginStatus;
+
+    public User(String userId, String password, String loginStatus) {
+        this.userId = userId;
+        this.password = password;
+        this.loginStatus = loginStatus;
+    }
+
+    public boolean verifyLogin() {
+        // Implement login verification logic here, possibly checking against a database or other data source
+        return true; // Placeholder, replace with actual implementation
+    }
+
+    // Getters and setters for the attributes (userId, password, loginStatus)
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getLoginStatus() {
+        return loginStatus;
+    }
+
+    public void setLoginStatus(String loginStatus) {
+        this.loginStatus = loginStatus;
+    }
+}
+
+
+// Administrator Class (inherits from User)
+class Administrator extends User {
+    private String adminName;
+    private String email;
+
+    public Administrator(String userId, String password, String loginStatus, String adminName, String email) {
+        super(userId, password, loginStatus); // Call the User class constructor
+        this.adminName = adminName;
+        this.email = email;
+    }
+
+    public boolean updateCatalog() {
+        // Implement catalog update logic here (e.g., database updates, file updates)
+        return true; // Placeholder, replace with actual implementation
+    }
+
+    // Getters and setters for the Administrator's specific attributes (adminName, email)
+    public String getAdminName() {
+        return adminName;
+    }
+
+    public void setAdminName(String adminName) {
+        this.adminName = adminName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+}
+
+// Example Usage (Main class to demonstrate instantiation and method calls)
+public class Main {
+    public static void main(String[] args) {
+        // Create an Administrator object
+        Administrator admin = new Administrator("admin123", "password123", "active", "John Doe", "john.doe@example.com");
+
+        // Call methods from the Administrator class
+        if (admin.verifyLogin()) {
+            System.out.println("Admin login successful!");
+        }
+
+        if (admin.updateCatalog()) {
+            System.out.println("Catalog update successful!");
+        }
+
+        // Create a regular User object
+        User user = new User("user456", "userpass", "inactive");
+
+        // Call methods from the User class
+        if(user.verifyLogin()) {
+            System.out.println("User login successful!");
+        }
+
+        System.out.println("Admin Name: " + admin.getAdminName());  //Demonstrate accessing the admin name
+    }
+}
